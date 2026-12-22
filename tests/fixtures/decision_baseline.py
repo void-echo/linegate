@@ -2,7 +2,7 @@
 import os
 import pandas as pd
 
-work = f'{os.environ["N13_BASE"]}/round3/work'
+work = f'{os.environ["LINEGATE_TEST_BASE"]}/identity/work'
 thresholds = pd.read_csv(f"{work}/hs_thresholds.tsv", sep="\t").iloc[0]
 TN, TP, MS = thresholds.tau_neg, thresholds.tau_pos, int(thresholds.min_sites)
 groups = pd.read_csv(f"{work}/hsref_groups.tsv", sep="\t").set_index("ref_cvcl")

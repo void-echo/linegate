@@ -3,8 +3,8 @@ import os
 import zlib
 import numpy as np
 
-base = os.environ["N13_BASE"]
-R4W = f"{base}/round4/work"
+base = os.environ["LINEGATE_TEST_BASE"]
+R4W = f"{base}/mixture/work"
 with np.load(f"{base}/ref/human_cs/panel_sites.npz") as panel:
     AF = panel["af"].astype(np.float64)
     KEY = panel["key"]

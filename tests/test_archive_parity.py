@@ -28,14 +28,12 @@ def import_original(path):
 @pytest.fixture
 def archived(tmp_path, monkeypatch):
     # Both scripts open project data at import. Supply their original on-disk layout in the test directory.
-    work = tmp_path / "round3/work"
+    work = tmp_path / "identity/work"
     site_dir = tmp_path / "ref/human_cs"
-    masks = tmp_path / "round4/work"
+    masks = tmp_path / "mixture/work"
     for path in (work, site_dir, masks):
         path.mkdir(parents=True)
-    monkeypatch.setenv("N13_BASE", str(tmp_path))
-    monkeypatch.setenv("N13_PI", "0")
-    monkeypatch.setenv("N13_MASKTAG", "")
+    monkeypatch.setenv("LINEGATE_TEST_BASE", str(tmp_path))
     monkeypatch.setattr(sys, "argv", ["archive", "import_only"])
     monkeypatch.setattr(sys, "dont_write_bytecode", True)
 
@@ -133,11 +131,11 @@ def test_exact_frequencies_preserve_borderline_grid_change():
 
 
 def test_real_calibration_scores_match_original_decisions(tmp_path, monkeypatch):
-    work = tmp_path / "round3/work"
+    work = tmp_path / "identity/work"
     work.mkdir(parents=True)
     for name in ("hs_thresholds.tsv", "hsref_groups.tsv"):
         shutil.copyfile(FIXTURES / name, work / name)
-    monkeypatch.setenv("N13_BASE", str(tmp_path))
+    monkeypatch.setenv("LINEGATE_TEST_BASE", str(tmp_path))
     monkeypatch.setattr(sys, "dont_write_bytecode", True)
     original = import_original(FIXTURES / "decision_baseline.py")
     meta = SimpleNamespace(usable=original.USABLE, names=original.NM, groups=original.GOF)

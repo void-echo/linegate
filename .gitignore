@@ -6,5 +6,6 @@ dist/
 .pytest_cache/
 .venv/
 *.npz
-!src/celltag/data/*.npz
+!src/linegate/data/*.npz
+!tests/fixtures/demo/*.npz
 *.tar.gz

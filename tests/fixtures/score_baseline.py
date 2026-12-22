@@ -3,8 +3,8 @@ import os
 import numpy as np
 import pandas as pd
 
-base = os.environ["N13_BASE"]
-work = f"{base}/round3/work"
+base = os.environ["LINEGATE_TEST_BASE"]
+work = f"{base}/identity/work"
 EPS = 0.01
 DCAP = 10
 CLIP = 5.0

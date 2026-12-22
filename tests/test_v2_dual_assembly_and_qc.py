@@ -1,4 +1,4 @@
-"""Tests for celltag v2: GRCh37/GRCh38 dual assembly, low_het_archive_flag, and mouse species guard."""
+"""Tests for GRCh37/GRCh38 dual assembly, low_het_archive_flag, and mouse species guard."""
 
 import json
 
@@ -51,12 +51,12 @@ def test_dual_assembly_panel_pack_ad_and_inversion(tmp_path):
     np.testing.assert_array_equal(packed["a"], [0, 8, 15])
 
 
-def test_low_het_archive_guard_separates_f003_artifact_from_haploid_and_diploid():
+def test_low_het_archive_guard_separates_refbias_artifact_from_haploid_and_diploid():
     n = 600
     idx = np.arange(n, dtype=np.int32)
     af = np.full(n, 0.40, dtype=np.float64)
 
-    # 1. F003-like reference-allele capture bias: 96.5% 0/0, 1.5% het, 0.5% 1/1
+    # 1. Reference-allele capture bias: 96.5% 0/0, 1.5% het, 0.5% 1/1
     r_art = np.full(n, 8, dtype=np.int32)
     a_art = np.zeros(n, dtype=np.int32)
     r_art[:9], a_art[:9] = 4, 4       # 1.5% apparent het
@@ -141,7 +141,7 @@ def test_species_kmer_screen_and_cli_propagation(tmp_path, capsys):
     ref_npz = tmp_path / "ref.npz"
     assert run_cli("build-ref", "--panel", panel, "--manifest", manifest, "-o", ref_npz) == 0
 
-    # Sample with embedded mouse_fraction and F003-like low-het counts
+    # Sample with embedded mouse_fraction and reference-bias low-het counts
     counts_npz = tmp_path / "sample_art.npz"
     np.savez(counts_npz, idx=np.arange(n_sites, dtype=np.int32),
              r=np.full(n_sites, 8, dtype=np.uint16), a=np.zeros(n_sites, dtype=np.uint16),

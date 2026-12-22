@@ -1,1 +1,1 @@
-recursive-include tests *.py *.tsv
+recursive-include tests *.py *.tsv *.npz *.fq.gz

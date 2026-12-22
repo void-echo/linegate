@@ -3,26 +3,53 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "celltag"
-version = "0.2.0"
-description = "Check human cell-line identity across GRCh37/GRCh38, screen cross-species and low-het archive artifacts, and estimate foreign read fractions"
+name = "linegate"
+version = "0.2.1"
+description = "Open-world single-reference identity verification, foreign read fraction estimation, and QC diagnostics for human cell line sequencing runs"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
+keywords = [
+    "cell-line-authentication",
+    "bioinformatics",
+    "sequencing",
+    "sra",
+    "rna-seq",
+    "chip-seq",
+    "genotyping",
+    "quality-control",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
 dependencies = ["numpy>=1.24"]
+
+[project.urls]
+Homepage = "https://github.com/void-echo/linegate"
+Repository = "https://github.com/void-echo/linegate"
+Issues = "https://github.com/void-echo/linegate/issues"
 
 [project.optional-dependencies]
 test = ["pytest>=7", "pandas>=1.5"]
 
 [project.scripts]
-celltag = "celltag.cli:main"
+linegate = "linegate.cli:main"
+celltag = "linegate.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-celltag = ["data/*.npz"]
+linegate = ["data/*.npz"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

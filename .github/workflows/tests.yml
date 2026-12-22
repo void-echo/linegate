@@ -17,3 +17,4 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install '.[test]'
       - run: python -m pytest -q
+      - run: linegate --version && celltag --version

@@ -1,3 +1,5 @@
-"""Cell-line identity, foreign fraction and species checks for sequencing data."""
+"""Backward-compatibility shim for the renamed `linegate` package."""
 
-__version__ = "0.2.0"
+from linegate import __version__
+
+__all__ = ["__version__"]
